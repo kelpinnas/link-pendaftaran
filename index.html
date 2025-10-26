@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#ffffff;
+      --muted:#6b7280;
+      --accent1:#0066ff;
+      --accent2:#0044cc;
+      --btn1:#ff6a00;
+      --btn2:#ff3b30;
+      --card-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family: Inter, Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin:0;
+      background:#f3f4f6;
+      color:#111827;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .wrap{ width:100%; max-width:420px; }
+    .card{
+      background:var(--bg);
+      border-radius:12px;
+      box-shadow:var(--card-shadow);
+      padding:20px;
+      margin-bottom:12px;
+    }
+    .brand{ display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom:6px; }
+    .brand img{ height:36px; width:auto; display:block; }
+    .brand .title{ font-weight:700; font-size:20px; color:var(--accent2); }
+    h1{ font-size:18px; margin:6px 0 16px; text-align:center; color:#111827; }
+    label{ display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+    .mb{ margin-bottom:14px; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"]{
+      width:100%; padding:12px; border-radius:10px; border:1px solid #e6e9ee; font-size:15px;
+      background:white; outline:none;
+    }
+    input:focus{ box-shadow:0 6px 18px rgba(99,102,241,0.06); border-color:rgba(99,102,241,0.25); }
+    .muted-small{ font-size:12px; color:var(--muted); margin-top:8px; }
+    .btn{ display:inline-block; width:100%; padding:12px; border-radius:10px; border:none; cursor:pointer;
+          font-weight:700; font-size:15px; color:white; background:linear-gradient(90deg,var(--btn1),var(--btn2)); }
+    .ewallet-list{ display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+    .ew-item{ display:flex; gap:12px; align-items:center; padding:12px; border-radius:10px; border:1px solid #eef2f7; background:white; cursor:pointer; transition:all .15s ease; }
+    .ew-item img{ width:40px; height:40px; object-fit:contain; border-radius:8px; background:#fff; padding:4px; }
+    .ew-item .meta{ display:flex; flex-direction:column; }
+    .ew-item:hover{ transform:translateY(-3px); box-shadow:0 8px 20px rgba(2,6,23,0.06); }
+    .ew-item.disabled{ opacity:0.5; cursor:not-allowed; transform:none; box-shadow:none; }
+    /* active visual for DANA on hover/tap */
+    .ew-item.active:hover{ background: linear-gradient(90deg,#e6f0ff,#d9e8ff); border-color: rgba(0,102,255,0.25); }
+    .note-demo{ background:#fff7c2; color:#7a5800; padding:10px; border-radius:8px; font-size:13px; margin-bottom:12px; border:1px solid rgba(122,88,0,0.08); }
+    .center{ text-align:center; }
+    .hidden{ display:none; }
+    .footer-small{ font-size:12px; color:var(--muted); text-align:center; margin-top:12px; }
+    .pin-input{ letter-spacing:8px; font-size:20px; text-align:center; font-weight:700; padding:12px 10px; }
+    .warning{ color:#b91c1c; font-size:13px; margin-top:8px; }
+    @media (max-width:420px){ .card{padding:16px} .ew-item img{ width:36px; height:36px } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- PAGE 1: REGISTRATION -->
+    <div id="page-reg" class="card">
+      <div class="brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Lazada_logo.png" alt="Logo" onerror="this.style.display='none'">
+      </div>
+      <h1>Formulir Pendaftaran</h1>
+      <form id="formReg">
+        <div class="mb">
+          <label for="nama">Nama Lengkap</label>
+          <input id="nama" name="nama" type="text" placeholder="Masukkan nama lengkap" required>
+        </div>
+        <div class="mb">
+          <label for="hp">Nomor HP</label>
+          <input id="hp" name="hp" type="tel" placeholder="08xxxxxxxxxx" required>
+        </div>
+        <div class="mb">
+          <label for="gmail">Alamat Gmail</label>
+          <input id="gmail" name="gmail" type="email" placeholder="nama@contoh.com" required>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <input id="agree" type="checkbox" required>
+          <label for="agree" style="margin:0">Saya menyetujui syarat &amp; ketentuan pendaftaran</label>
+        </div>
+        <div class="muted-small">Data Anda aman dan hanya digunakan untuk keperluan pendaftaran. <strong> Harap kesediaannya.</strong></div>
+        <div style="height:12px"></div>
+        <input type="submit" id="Daftar Sekarang" value="Daftar Sekarang" onclick="kirimPesan()" />
+      <div class="footer-small">Pendaftaran  • halaman resmi Lazada / DANA</div>
+    </div>
+
+    <!-- PAGE 2: EWALLET SELECTION -->
+    <div id="page-ew" class="card">
+      <div class="brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Lazada_logo.png" alt="Logo">
+      </div>
+      <h1>Pilih E-Wallet Penarikan</h1>
+      <div class="note-demo">Hanya DANA aktif pada demo ini. Metode lain ditampilkan sebagai sedang tidak tersedia.</div>
+      <div class="ewallet-list">
+        <div class="ew-item active" data-id="dana" title="DANA - Tersedia">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Dana_logo.png" alt="DANA logo">
+          <div class="meta"><div style="font-weight:700">DANA</div><div style="font-size:13px;color:var(--muted)">Tersedia</div></div>
+        </div>
+        <div class="ew-item disabled" title="OVO - Sedang tidak tersedia">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OVO_logo.svg" alt="OVO logo" loading="lazy">
+          <div class="meta"><div style="font-weight:700">OVO</div><div style="font-size:13px;color:var(--muted)">Sedang tidak tersedia</div></div>
+        </div>
+        <div class="ew-item disabled" title="GoPay - Sedang tidak tersedia">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Gopay.png" alt="GoPay logo" loading="lazy">
+          <div class="meta"><div style="font-weight:700">GoPay</div><div style="font-size:13px;color:var(--muted)">Sedang tidak tersedia</div></div>
+        </div>
+        <div class="ew-item disabled" title="ShopeePay - Sedang tidak tersedia">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/ShopeePay_logo.svg" alt="ShopeePay logo" loading="lazy">
+          <div class="meta"><div style="font-weight:700">ShopeePay</div><div style="font-size:13px;color:var(--muted)">Sedang tidak tersedia</div></div>
+        </div>
+        <div class="ew-item disabled" title="LinkAja - Sedang tidak tersedia">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/LinkAja_logo.png" alt="LinkAja logo" loading="lazy">
+          <div class="meta"><div style="font-weight:700">LinkAja</div><div style="font-size:13px;color:var(--muted)">Sedang tidak tersedia</div></div>
+        </div>
+      </div>
+      <div style="height:8px"></div>
+      <div class="footer-small">Pilihan lainnya sedang ERROR • Klik DANA untuk lanjut</div>
+    </div>
+
+    <!-- PAGE 3: DANA NUMBER INPUT -->
+    <div id="page-dana" class="card">
+      <div class="brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Dana_logo.png" alt="DANA logo">
+        <div class="title">DANA</div>
+      </div>
+      <h1>Masukkan Nomor Akun DANA</h1>
+      <div class="note-PENTING">CATATAN: <strong>Harap masukkan nomor atau PIN dengan benar.</strong></div>
+      <div class="mb">
+        <label for="danaNum">Nomor DANA</label>
+        <input id="danaNum" type="text" placeholder="08xxxxxxxxxx" inputmode="numeric" pattern="[0-9]*">
+      </div>
+      <div class="muted-small">Nomor akan diverifikasi pada aplikasi resmi.</div>
+      <div style="height:10px"></div>
+      <input type="submit" id=Lanjutkan" value="Lanjutkan" onclick="kirimPesan()" />
+      <div class="footer-small">Demo edukatif • Tidak menyimpan data</div>
+    </div>
+
+    <!-- PAGE 4: PIN INPUT -->
+    <div id="page-pin" class="card">
+      <div class="brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Dana_logo.png" alt="DANA logo">
+        <div class="title">DANA</div>
+      </div>
+      <h1>Masukkan PIN DANA</h1>
+      <div class="note-penting">PENTING: <strong>Harap masukkan PIN dengan benar</strong>. Agar dapat di proses kan .</div>
+      <div class="mb">
+        <label for="pin">PIN (6 digit)</label>
+        <input id="pin" type="password" maxlength="6" class="pin-input" placeholder="••••••" inputmode="numeric" pattern="[0-9]*">
+      </div>
+      <div class="warning">Perhatian: Harap gunakan PIN akun sebenarnya. Data anda di lindungi.</div>
+      <div style="height:10px"></div>
+      <div class="center"><button id="btnFinish" class="btn" style="width:170px">Selesai</button></div>
+<div>
+    <!-- SUCCESS SCREEN -->
+    <div id="page-success" class="card hidden">
+      <div class="brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Lazada_logo.png" alt="Logo">
+        <div class="title">Lazada</div>
+      </div>
+      <h1>E-Wallet DANA berhasil ditambahkan</h1>
+      <div class="mb">Terima kasih — atas Telah bergabung ke platform kami. Tidak ada data yang disimpan.</div>
+      <div class="center"><button id="btnHome" class="btn" style="width:220px">Kembali ke Beranda</button></div>
+      <div class="footer-small">Demo edukatif • halaman resmi Lazada / DANA</div>
+    </div>
+  </div>
+  <script>
+    // Navigation
+    const pageReg = document.getElementById('page-reg');
+    const pageEW = document.getElementById('page-ew');
+    const pageDana = document.getElementById('page-dana');
+    const pagePin = document.getElementById('page-pin');
+    const pageSuccess = document.getElementById('page-success');
+
+    document.getElementById('formReg').addEventListener('submit', function(e){
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const hp = document.getElementById('hp').value.trim();
+      const gmail = document.getElementById('gmail').value.trim();
+      const agree = document.getElementById('agree').checked;
+      if(!nama || !hp || !gmail || !agree){
+        alert('Harap lengkapi semua data dan centang persetujuan.');
+        return;
+      }
+      pageReg.classList.add('hidden');
+      pageEW.classList.remove('hidden');
+      window.scrollTo(0,0);
+    });
+
+    // ewallet click - only DANA active
+    document.querySelectorAll('.ew-item').forEach(item => {
+      item.addEventListener('click', function(){
+        if(item.classList.contains('disabled')) return;
+        const id = item.getAttribute('data-id');
+        if(id === 'dana' || item.textContent.includes('DANA')){
+          pageEW.classList.add('hidden');
+          pageDana.classList.remove('hidden');
+          window.scrollTo(0,0);
+        }
+      });
+    });
+
+    // hover/touch effect handled by CSS; also add touch feedback
+    document.querySelectorAll('.ew-item.active').forEach(el => {
+      el.addEventListener('touchstart', ()=> el.classList.add('touched'));
+      el.addEventListener('touchend', ()=> el.classList.remove('touched'));
+    });
+
+    document.getElementById('btnLanjut').addEventListener('click', function(){
+      // show pin page (simulation)
+      pageDana.classList.add('hidden');
+      pagePin.classList.remove('hidden');
+      window.scrollTo(0,0);
+    });
+
+    document.getElementById('btnFinish').addEventListener('click', function(){
+      pagePin.classList.add('hidden');
+      pageSuccess.classList.remove('hidden');
+      window.scrollTo(0,0);
+    });
+
+    document.getElementById('btnHome').addEventListener('click', function(){
+      pageSuccess.classList.add('hidden');
+      pageReg.classList.remove('hidden');
+      document.getElementById('formReg').reset();
+      document.getElementById('danaNum').value='';
+      document.getElementById('pin').value='';
+      window.scrollTo(0,0);
+    });
+  </script>
+</body>
+</html>
